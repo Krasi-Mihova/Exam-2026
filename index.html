@@ -361,6 +361,10 @@
       font-weight: 700;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .mini-fill { transition: none; }
+    }
+
     @media (min-width: 761px) and (max-width: 1050px) {
       .app {
         grid-template-columns: 220px minmax(300px, 1fr) 220px;
