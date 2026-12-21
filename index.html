@@ -501,7 +501,9 @@
     const currency = document.getElementById('currency');
 
     function numberValue(input) {
-      return Number(String(input.value).replace(/[^0-9.-]/g, '')) || 0;
+      const normalized = String(input.value).replace(/\s/g, '').replace(',', '.');
+      const value = Number(normalized.replace(/[^0-9.-]/g, ''));
+      return Number.isFinite(value) ? Math.max(0, value) : 0;
     }
 
     function niceNumber(value) {
