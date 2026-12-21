@@ -452,7 +452,7 @@
           <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7h18v13H3V7zm2-4h14v3H5V3zm2 8h10v2H7v-2z"/></svg>
           <span>Prospects</span><span class="card-percent" id="prospectCardPercent">100%</span>
         </div>
-        <div class="card-value" id="prospectsValue">125</div>
+        <div class="card-value" id="prospectsValue" aria-live="polite">125</div>
         <div class="mini-track"><div class="mini-fill" id="prospectFill" style="width:100%"></div></div>
       </div>
 
@@ -461,7 +461,7 @@
           <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4 4 0 110-8 4 4 0 010 8zm-7 9a7 7 0 0114 0H5z"/></svg>
           <span>Leads</span><span class="card-percent" id="leadCardPercent">20%</span>
         </div>
-        <div class="card-value" id="leadsValue">25</div>
+        <div class="card-value" id="leadsValue" aria-live="polite">25</div>
         <div class="mini-track"><div class="mini-fill" id="leadFill" style="width:20%"></div></div>
       </div>
 
@@ -470,7 +470,7 @@
           <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14v3l-3 4v8l-2 2H10l-2-2v-8L5 6V3zm3 2v1l3 4v7h2v-7l3-4V5H8z"/></svg>
           <span>Customers</span><span class="card-percent" id="customerCardPercent">8%</span>
         </div>
-        <div class="card-value" id="customersValue">10</div>
+        <div class="card-value" id="customersValue" aria-live="polite">10</div>
         <div class="mini-track"><div class="mini-fill" id="customerFill" style="width:8%"></div></div>
       </div>
     </section>
@@ -479,14 +479,14 @@
       <div class="slider-block">
         <div class="slider-label">Lead Response Rate</div>
         <div class="slider-row">
-          <input id="leadRate" type="range" min="1" max="100" value="40" style="--progress:40%">
+          <input id="leadRate" type="range" min="1" max="100" value="40" aria-label="Lead response rate" style="--progress:40%">
           <div class="slider-value" id="leadRateValue">40.00%</div>
         </div>
       </div>
       <div class="slider-block">
         <div class="slider-label">Prospect Response Rate</div>
         <div class="slider-row">
-          <input id="prospectRate" type="range" min="1" max="100" value="20" style="--progress:20%">
+          <input id="prospectRate" type="range" min="1" max="100" value="20" aria-label="Prospect response rate" style="--progress:20%">
           <div class="slider-value" id="prospectRateValue">20.00%</div>
         </div>
       </div>
