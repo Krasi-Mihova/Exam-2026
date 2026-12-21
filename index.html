@@ -421,6 +421,7 @@
         <label for="language">Language</label>
         <select id="language">
           <option>🇬🇧 English</option>
+          <option>🇧🇬 Български</option>
         </select>
       </div>
 
@@ -533,19 +534,23 @@
       return new Intl.NumberFormat(document.documentElement.lang || 'en').format(value);
     }
 
+    function calculateForecast(revenue, orderValue, leadResponseRate, prospectResponseRate) {
+      const customers = orderValue > 0 ? revenue / orderValue : 0;
+      const leads = leadResponseRate > 0 ? customers * 100 / leadResponseRate : 0;
+      const prospects = prospectResponseRate > 0 ? leads * 100 / prospectResponseRate : 0;
+      return { customers, leads, prospects };
+    }
+
     function update() {
       const revenue = numberValue(revenueInput);
       const order = numberValue(orderInput);
       const leadPercent = Number(leadRate.value);
       const prospectPercent = Number(prospectRate.value);
+      const forecast = calculateForecast(revenue, order, leadPercent, prospectPercent);
 
-      const customers = order > 0 ? revenue / order : 0;
-      const leads = leadPercent > 0 ? customers * 100 / leadPercent : 0;
-      const prospects = prospectPercent > 0 ? leads * 100 / prospectPercent : 0;
-
-      const customerCount = niceNumber(customers);
-      const leadCount = niceNumber(leads);
-      const prospectCount = niceNumber(prospects);
+      const customerCount = niceNumber(forecast.customers);
+      const leadCount = niceNumber(forecast.leads);
+      const prospectCount = niceNumber(forecast.prospects);
 
       document.getElementById('customersValue').textContent = formatCount(customerCount);
       document.getElementById('leadsValue').textContent = formatCount(leadCount);
@@ -599,17 +604,25 @@
     [revenueInput, orderInput, leadRate, prospectRate, currency,
       document.getElementById('startDate'), document.getElementById('endDate')].forEach(element => {
       element.addEventListener('input', update);
+      element.addEventListener('change', update);
+    });
+
+    document.getElementById('language').addEventListener('change', (event) => {
+      const isBulgarian = event.target.value.includes('Български');
+      const labels = document.querySelectorAll('.field label');
+      const sliderLabels = document.querySelectorAll('.slider-label');
+      const enLabels = ['Language', 'Currency', 'Campaign Start', 'Campaign End', 'Total Revenue', 'Avg. Order Value'];
+      const bgLabels = ['Език', 'Валута', 'Начало на кампанията', 'Край на кампанията', 'Общ оборот', 'Средна стойност на поръчка'];
+      labels.forEach((label, index) => {
+        label.textContent = isBulgarian ? bgLabels[index] : enLabels[index];
+      });
+      sliderLabels[0].textContent = isBulgarian ? 'Процент отговори от потенциални клиенти' : 'Lead Response Rate';
+      sliderLabels[1].textContent = isBulgarian ? 'Процент отговори от контакти' : 'Prospect Response Rate';
+      document.documentElement.lang = isBulgarian ? 'bg' : 'en';
+      update();
     });
 
     update();
-document.querySelector('select').addEventListener('change', (e) => {
-  const isBg = e.target.value.includes('Български') || e.target.value === 'bg';
-  const labels = document.querySelectorAll('label');
-  const bgTexts = ['Език', 'Валута', 'Начало на кампания', 'Край на кампания', 'Общ оборот', 'Средна поръчка', 'Отговори от потенциални клиенти', 'Отговори от контакти'];
-  const enTexts = ['Language', 'Currency', 'Campaign Start', 'Campaign End', 'Total Revenue', 'Avg. Order Value', 'Lead Response Rate', 'Prospect Response Rate'];
-  labels.forEach((lbl, i) => {
-  if (bgTexts[i]) lbl.textContent = isBg ? bgTexts[i] : enTexts[i];
-  });
   </script>
 </body>
 </html>
