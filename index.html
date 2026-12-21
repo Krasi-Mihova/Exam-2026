@@ -511,6 +511,10 @@
       return Math.max(0, Math.round(value));
     }
 
+    function formatCount(value) {
+      return new Intl.NumberFormat(document.documentElement.lang || 'en').format(value);
+    }
+
     function update() {
       const revenue = numberValue(revenueInput);
       const order = numberValue(orderInput);
@@ -525,9 +529,9 @@
       const leadCount = niceNumber(leads);
       const prospectCount = niceNumber(prospects);
 
-      document.getElementById('customersValue').textContent = customerCount;
-      document.getElementById('leadsValue').textContent = leadCount;
-      document.getElementById('prospectsValue').textContent = prospectCount;
+      document.getElementById('customersValue').textContent = formatCount(customerCount);
+      document.getElementById('leadsValue').textContent = formatCount(leadCount);
+      document.getElementById('prospectsValue').textContent = formatCount(prospectCount);
 
       document.getElementById('leadCardPercent').textContent =
         prospectCount > 0 ? ((leadCount / prospectCount) * 100).toFixed(0) + '%' : '0%';
